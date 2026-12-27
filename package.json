@@ -1,0 +1,1 @@
+{"name":"fatepal-mcp","version":"1.0.0","license":"MIT","type":"module","description":"Offline stdio MCP for civil time, pillar checks and BodyGraph paths","engines":{"node":">=20"},"bin":{"fatepal-mcp":"server.mjs"},"repository":"github:PRCrecluse/fatepal-mcp","scripts":{"test":"node --test"}}

@@ -1,0 +1,6 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","clientInfo":{"name":"sample","version":"1"},"capabilities":{}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"resolve_civil_time","arguments":{"local":"2021-11-07T01:30","timeZone":"America/New_York"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"check_pillars","arguments":{"pillars":["甲子","戊寅","丙申","戊子"]}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"trace_channels","arguments":{"personality":[1,2,8,36],"design":[14,1]}}}
