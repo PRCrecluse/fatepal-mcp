@@ -1,5 +1,7 @@
 # FatePal MCP · 三项本地核对工具
 
+[English usage guide](README.en.md)
+
 把“这个钟点有几个可能的时刻”“哪一柱与起算规则不符”“两列闸门连成哪几条通道”交给可复算的程序。服务以标准输入输出通信，没有监听端口。无需访问令牌、付费接口或云端账号。
 
 ## 先验证，再接入客户端
@@ -55,3 +57,9 @@ lib 目录随本次版本固定收录三个 MIT 项目的计算文件，免去�
 ## 获取源码与维护
 
 [下载 v1.0.0 源码](https://github.com/PRCrecluse/fatepal-mcp/archive/refs/tags/v1.0.0.zip) 并解压后，在根目录运行 `node --test`。源码使用 [MIT 许可](LICENSE)。欢迎按[贡献说明](CONTRIBUTING.md)提交可复现的合成样例。
+
+## 录入核对与命盘对照分别怎么调用？
+
+当前服务提供时区、四柱录入和身体图通道三项核对。要复算 168 组排盘样例，按[排盘实验室 MCP 接入说明](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)单独配置 `fatepal-chart-lab`。两个服务名不同，可同时使用。
+
+核对完输入，可在 [FatePal 工具目录](https://fatepal.ai/tools)选择对应的排盘工具。
