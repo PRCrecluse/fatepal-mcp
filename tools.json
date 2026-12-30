@@ -1,0 +1,1585 @@
+{
+  "tools": [
+    {
+      "name": "resolve_civil_time",
+      "description": "列出钟表时间全部可复核的 UTC 候选。遇回拨不得自动挑选。仅收 IANA 时区和日期时间。",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "local": {
+            "type": "string",
+            "description": "YYYY-MM-DDTHH:mm[:ss]，1800 至 2199 年",
+            "maxLength": 19
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "例如 America/New_York",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "local",
+          "timeZone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_pillars",
+      "description": "按所写日干核对四柱。可选 clock 用已校正排盘时间和明示规则独立核对日柱与时柱。年、月仅查干支及起月配合，不校验节气。",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pillars": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "clock": {
+            "type": "object",
+            "description": "已选定的排盘钟。先处理时区、回拨与太阳时，未知时辰不填整组参数。",
+            "required": [
+              "baziClock",
+              "dayBoundary",
+              "hourBasis"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "baziClock": {
+                "type": "string",
+                "pattern": "^(?:19|20)\\d\\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d$",
+                "minLength": 19,
+                "maxLength": 19,
+                "description": "YYYY-MM-DDTHH:mm:ss，1900 至 2099。排盘所用的当地读数，无 Z 和时区后缀。"
+              },
+              "dayBoundary": {
+                "type": "string",
+                "enum": [
+                  "00:00",
+                  "23:00"
+                ],
+                "description": "日柱在 00:00 或 23:00 更换。"
+              },
+              "hourBasis": {
+                "type": "string",
+                "enum": [
+                  "next-at-23",
+                  "printed-day"
+                ],
+                "description": "next-at-23 从 23:00 起用次日干推时柱。printed-day 跟随所选换日规则的日干。"
+              }
+            }
+          }
+        },
+        "required": [
+          "pillars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "trace_channels",
+      "description": "按人格和设计激活列出完整通道、分组和动力路径。不计算出生星历。",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "personality": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "maxItems": 64
+          },
+          "design": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "personality",
+          "design"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_ziwei_placements",
+      "title": "Zi Wei Dou Shu · Check a partial natal chart",
+      "description": "Find every placement month and hour branch compatible with Life, Body and other visible marks. Suggest one useful next clue or show conflicts. 紫微斗数命宫、身宫与文昌反查。No birth record required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clues": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "安星月"
+              },
+              "hour": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "時支"
+              },
+              "life": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "命宮"
+              },
+              "siblings": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "兄弟宮"
+              },
+              "spouse": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "夫妻宮"
+              },
+              "children": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "子女宮"
+              },
+              "wealth": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "財帛宮"
+              },
+              "health": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "疾厄宮"
+              },
+              "travel": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "遷移宮"
+              },
+              "friends": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "僕役宮"
+              },
+              "career": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "官祿宮"
+              },
+              "home": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "田宅宮"
+              },
+              "fortune": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "福德宮"
+              },
+              "parents": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "父母宮"
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "身宮"
+              },
+              "zuofu": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "左輔"
+              },
+              "youbi": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "右弼"
+              },
+              "wenchang": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "文昌"
+              },
+              "wenqu": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "文曲"
+              },
+              "dikong": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "地空"
+              },
+              "dijie": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "地劫"
+              },
+              "bodyIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "身宮所在宮名 / containing palace key"
+              },
+              "zuofuIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "左輔所在宮名 / containing palace key"
+              },
+              "youbiIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "右弼所在宮名 / containing palace key"
+              },
+              "wenchangIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "文昌所在宮名 / containing palace key"
+              },
+              "wenquIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "文曲所在宮名 / containing palace key"
+              },
+              "dikongIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "地空所在宮名 / containing palace key"
+              },
+              "dijieIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "地劫所在宮名 / containing palace key"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1,
+            "maxProperties": 28,
+            "description": "Visible marks on one natal layer. Month is the effective placement month. Ignore unknowns."
+          },
+          "readable": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "month",
+                "hour",
+                "life",
+                "siblings",
+                "spouse",
+                "children",
+                "wealth",
+                "health",
+                "travel",
+                "friends",
+                "career",
+                "home",
+                "fortune",
+                "parents",
+                "body",
+                "zuofu",
+                "youbi",
+                "wenchang",
+                "wenqu",
+                "dikong",
+                "dijie",
+                "bodyIn",
+                "zuofuIn",
+                "youbiIn",
+                "wenchangIn",
+                "wenquIn",
+                "dikongIn",
+                "dijieIn"
+              ]
+            },
+            "maxItems": 28,
+            "uniqueItems": true,
+            "description": "Optional fields the reader can still check. An empty list suppresses suggestions."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW"
+            ],
+            "description": "Summary language. Default en."
+          }
+        },
+        "required": [
+          "clues"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "clues": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "month",
+                "hour",
+                "life",
+                "siblings",
+                "spouse",
+                "children",
+                "wealth",
+                "health",
+                "travel",
+                "friends",
+                "career",
+                "home",
+                "fortune",
+                "parents",
+                "body",
+                "zuofu",
+                "youbi",
+                "wenchang",
+                "wenqu",
+                "dikong",
+                "dijie",
+                "bodyIn",
+                "zuofuIn",
+                "youbiIn",
+                "wenchangIn",
+                "wenquIn",
+                "dikongIn",
+                "dijieIn"
+              ]
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "life",
+                    "siblings",
+                    "spouse",
+                    "children",
+                    "wealth",
+                    "health",
+                    "travel",
+                    "friends",
+                    "career",
+                    "home",
+                    "fortune",
+                    "parents"
+                  ]
+                }
+              ]
+            },
+            "minProperties": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 144
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^ZW-(0[1-9]|1[0-2])-(0[0-9]|1[01])$"
+                },
+                "month": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "hour": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "life": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "body": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "wealth": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "wenchang": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "month",
+                "hour",
+                "life",
+                "body",
+                "wealth",
+                "wenchang"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 24
+          },
+          "summary": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "unique",
+              "multiple"
+            ]
+          },
+          "fixed": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "month",
+                "hour",
+                "life",
+                "siblings",
+                "spouse",
+                "children",
+                "wealth",
+                "health",
+                "travel",
+                "friends",
+                "career",
+                "home",
+                "fortune",
+                "parents",
+                "body",
+                "zuofu",
+                "youbi",
+                "wenchang",
+                "wenqu",
+                "dikong",
+                "dijie",
+                "bodyIn",
+                "zuofuIn",
+                "youbiIn",
+                "wenchangIn",
+                "wenquIn",
+                "dikongIn",
+                "dijieIn"
+              ]
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "life",
+                    "siblings",
+                    "spouse",
+                    "children",
+                    "wealth",
+                    "health",
+                    "travel",
+                    "friends",
+                    "career",
+                    "home",
+                    "fortune",
+                    "parents"
+                  ]
+                }
+              ]
+            }
+          },
+          "without": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "month",
+                "hour",
+                "life",
+                "siblings",
+                "spouse",
+                "children",
+                "wealth",
+                "health",
+                "travel",
+                "friends",
+                "career",
+                "home",
+                "fortune",
+                "parents",
+                "body",
+                "zuofu",
+                "youbi",
+                "wenchang",
+                "wenqu",
+                "dikong",
+                "dijie",
+                "bodyIn",
+                "zuofuIn",
+                "youbiIn",
+                "wenchangIn",
+                "wenquIn",
+                "dikongIn",
+                "dijieIn"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 144
+            }
+          },
+          "checkNext": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "month",
+                    "hour",
+                    "life",
+                    "siblings",
+                    "spouse",
+                    "children",
+                    "wealth",
+                    "health",
+                    "travel",
+                    "friends",
+                    "career",
+                    "home",
+                    "fortune",
+                    "parents",
+                    "body",
+                    "zuofu",
+                    "youbi",
+                    "wenchang",
+                    "wenqu",
+                    "dikong",
+                    "dijie",
+                    "bodyIn",
+                    "zuofuIn",
+                    "youbiIn",
+                    "wenchangIn",
+                    "wenquIn",
+                    "dikongIn",
+                    "dijieIn"
+                  ]
+                },
+                "worst": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 144
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          }
+                        ]
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 144
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "count"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 12
+                }
+              },
+              "required": [
+                "field",
+                "worst",
+                "options"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "conflict": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "month",
+                "hour",
+                "life",
+                "siblings",
+                "spouse",
+                "children",
+                "wealth",
+                "health",
+                "travel",
+                "friends",
+                "career",
+                "home",
+                "fortune",
+                "parents",
+                "body",
+                "zuofu",
+                "youbi",
+                "wenchang",
+                "wenqu",
+                "dikong",
+                "dijie",
+                "bodyIn",
+                "zuofuIn",
+                "youbiIn",
+                "wenchangIn",
+                "wenquIn",
+                "dikongIn",
+                "dijieIn"
+              ]
+            },
+            "maxItems": 28
+          },
+          "distance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 144
+          },
+          "repairGroups": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 144
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "change": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "month",
+                      "hour",
+                      "life",
+                      "siblings",
+                      "spouse",
+                      "children",
+                      "wealth",
+                      "health",
+                      "travel",
+                      "friends",
+                      "career",
+                      "home",
+                      "fortune",
+                      "parents",
+                      "body",
+                      "zuofu",
+                      "youbi",
+                      "wenchang",
+                      "wenqu",
+                      "dikong",
+                      "dijie",
+                      "bodyIn",
+                      "zuofuIn",
+                      "youbiIn",
+                      "wenchangIn",
+                      "wenquIn",
+                      "dikongIn",
+                      "dijieIn"
+                    ]
+                  },
+                  "maxItems": 28
+                },
+                "ways": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 144
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^ZW-(0[1-9]|1[0-2])-(0[0-9]|1[01])$"
+                    },
+                    "set": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                          "month",
+                          "hour",
+                          "life",
+                          "siblings",
+                          "spouse",
+                          "children",
+                          "wealth",
+                          "health",
+                          "travel",
+                          "friends",
+                          "career",
+                          "home",
+                          "fortune",
+                          "parents",
+                          "body",
+                          "zuofu",
+                          "youbi",
+                          "wenchang",
+                          "wenqu",
+                          "dikong",
+                          "dijie",
+                          "bodyIn",
+                          "zuofuIn",
+                          "youbiIn",
+                          "wenchangIn",
+                          "wenquIn",
+                          "dikongIn",
+                          "dijieIn"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                            "minLength": 1,
+                            "maxLength": 1
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "life",
+                              "siblings",
+                              "spouse",
+                              "children",
+                              "wealth",
+                              "health",
+                              "travel",
+                              "friends",
+                              "career",
+                              "home",
+                              "fortune",
+                              "parents"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "set"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "change",
+                "ways",
+                "example"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "model",
+          "clues",
+          "count",
+          "matches",
+          "summary",
+          "limit",
+          "status",
+          "fixed",
+          "without",
+          "checkNext",
+          "conflict",
+          "distance",
+          "repairGroups",
+          "examples"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "compare_bazi_ziwei_hour",
+      "title": "BaZi and Zi Wei · Compare the hour branch",
+      "description": "Compare a BaZi hour pillar with a partial Zi Wei chart. Keep all candidates unless the caller confirms shared hour boundaries. 八字时柱与紫微斗数时支交叉核对。No dates, identity or forecast.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clues": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "安星月"
+              },
+              "hour": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "時支"
+              },
+              "life": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "命宮"
+              },
+              "siblings": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "兄弟宮"
+              },
+              "spouse": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "夫妻宮"
+              },
+              "children": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "子女宮"
+              },
+              "wealth": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "財帛宮"
+              },
+              "health": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "疾厄宮"
+              },
+              "travel": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "遷移宮"
+              },
+              "friends": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "僕役宮"
+              },
+              "career": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "官祿宮"
+              },
+              "home": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "田宅宮"
+              },
+              "fortune": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "福德宮"
+              },
+              "parents": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "父母宮"
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "身宮"
+              },
+              "zuofu": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "左輔"
+              },
+              "youbi": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "右弼"
+              },
+              "wenchang": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "文昌"
+              },
+              "wenqu": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "文曲"
+              },
+              "dikong": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "地空"
+              },
+              "dijie": {
+                "type": "string",
+                "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                "minLength": 1,
+                "maxLength": 1,
+                "description": "地劫"
+              },
+              "bodyIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "身宮所在宮名 / containing palace key"
+              },
+              "zuofuIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "左輔所在宮名 / containing palace key"
+              },
+              "youbiIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "右弼所在宮名 / containing palace key"
+              },
+              "wenchangIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "文昌所在宮名 / containing palace key"
+              },
+              "wenquIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "文曲所在宮名 / containing palace key"
+              },
+              "dikongIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "地空所在宮名 / containing palace key"
+              },
+              "dijieIn": {
+                "type": "string",
+                "enum": [
+                  "life",
+                  "siblings",
+                  "spouse",
+                  "children",
+                  "wealth",
+                  "health",
+                  "travel",
+                  "friends",
+                  "career",
+                  "home",
+                  "fortune",
+                  "parents"
+                ],
+                "description": "地劫所在宮名 / containing palace key"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1,
+            "maxProperties": 28,
+            "description": "Visible marks on one natal layer. Month is the effective placement month. Ignore unknowns."
+          },
+          "hourPillar": {
+            "type": "string",
+            "pattern": "^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "A valid written hour pillar, e.g. 癸丑. Only the branch constrains placements."
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "shared",
+              "separate",
+              "unknown"
+            ],
+            "description": "Use shared only after confirming the same clock and hour boundaries. Otherwise keep both interpretations separate."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW"
+            ],
+            "description": "Summary language. Default en."
+          }
+        },
+        "required": [
+          "clues",
+          "hourPillar",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "clues": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "month",
+                "hour",
+                "life",
+                "siblings",
+                "spouse",
+                "children",
+                "wealth",
+                "health",
+                "travel",
+                "friends",
+                "career",
+                "home",
+                "fortune",
+                "parents",
+                "body",
+                "zuofu",
+                "youbi",
+                "wenchang",
+                "wenqu",
+                "dikong",
+                "dijie",
+                "bodyIn",
+                "zuofuIn",
+                "youbiIn",
+                "wenchangIn",
+                "wenquIn",
+                "dikongIn",
+                "dijieIn"
+              ]
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "life",
+                    "siblings",
+                    "spouse",
+                    "children",
+                    "wealth",
+                    "health",
+                    "travel",
+                    "friends",
+                    "career",
+                    "home",
+                    "fortune",
+                    "parents"
+                  ]
+                }
+              ]
+            },
+            "minProperties": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 144
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^ZW-(0[1-9]|1[0-2])-(0[0-9]|1[01])$"
+                },
+                "month": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "hour": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "life": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "body": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "wealth": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "wenchang": {
+                  "type": "string",
+                  "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+                  "minLength": 1,
+                  "maxLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "month",
+                "hour",
+                "life",
+                "body",
+                "wealth",
+                "wenchang"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 24
+          },
+          "summary": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "inconsistent-ziwei",
+              "keep-separate",
+              "incompatible-hour",
+              "compatible-hour"
+            ]
+          },
+          "hourPillar": {
+            "type": "string",
+            "pattern": "^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "A valid written hour pillar, e.g. 癸丑. Only the branch constrains placements."
+          },
+          "branch": {
+            "type": "string",
+            "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "shared",
+              "separate",
+              "unknown"
+            ],
+            "description": "Use shared only after confirming the same clock and hour boundaries. Otherwise keep both interpretations separate."
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "ziweiCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 144
+          },
+          "ziweiHours": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$",
+              "minLength": 1,
+              "maxLength": 1
+            },
+            "maxItems": 12
+          },
+          "sameBranchCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 144
+          },
+          "sameBranchIDs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^ZW-(0[1-9]|1[0-2])-(0[0-9]|1[01])$"
+            },
+            "maxItems": 24
+          }
+        },
+        "required": [
+          "model",
+          "clues",
+          "count",
+          "matches",
+          "summary",
+          "limit",
+          "status",
+          "hourPillar",
+          "branch",
+          "basis",
+          "applied",
+          "ziweiCount",
+          "ziweiHours",
+          "sameBranchCount",
+          "sameBranchIDs"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

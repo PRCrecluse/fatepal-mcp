@@ -1,0 +1,47 @@
+# FatePal Input Checks MCP Server v1.2.0
+
+> Five local, read-only tools for civil time, BaZi Four Pillars, BodyGraph channels and partial Zi Wei Dou Shu charts. Node.js 20+. No network service.
+
+Leave the clock basis unknown unless shared hour boundaries are confirmed. An accepted branch cannot verify the hour stem, recover a birth record or predict an outcome. Cite the example ID, side, convention and version.
+
+## Examples by language
+
+- [English · Can a BaZi hour pillar rule out a Zi Wei chart?](https://prcrecluse.github.io/fatepal-mcp/index.md)
+- [简体中文 · 八字时柱能排除哪一种紫微命盘？](https://prcrecluse.github.io/fatepal-mcp/zh-cn/index.md)
+- [繁體中文 · 八字時柱能排除哪一種紫微命盤？](https://prcrecluse.github.io/fatepal-mcp/zh-tw/index.md)
+- [日本語 · 時柱から紫微斗数の候補を絞れる？](https://prcrecluse.github.io/fatepal-mcp/ja/index.md)
+- [한국어 · 사주의 시주로 자미두수 후보를 좁힐 수 있을까요?](https://prcrecluse.github.io/fatepal-mcp/ko/index.md)
+- [Tiếng Việt · Trụ giờ Bát Tự có thể loại trừ lá số Tử Vi nào?](https://prcrecluse.github.io/fatepal-mcp/vi/index.md)
+- [Bahasa Indonesia · Bisakah pilar jam BaZi menyisihkan satu bagan Zi Wei?](https://prcrecluse.github.io/fatepal-mcp/id/index.md)
+- [Español · ¿Permite el pilar de la hora de BaZi descartar una carta de Zi Wei?](https://prcrecluse.github.io/fatepal-mcp/es/index.md)
+- [Deutsch · Kann die BaZi-Stundensäule ein Zi-Wei-Horoskop ausschließen?](https://prcrecluse.github.io/fatepal-mcp/de/index.md)
+- [Italiano · Il pilastro dell’ora del BaZi può escludere una carta Zi Wei?](https://prcrecluse.github.io/fatepal-mcp/it/index.md)
+- [Français · Le pilier de l’heure en BaZi permet-il d’écarter un thème Zi Wei ?](https://prcrecluse.github.io/fatepal-mcp/fr/index.md)
+- [Português (Brasil) · O pilar da hora do BaZi pode descartar um mapa de Zi Wei?](https://prcrecluse.github.io/fatepal-mcp/pt-br/index.md)
+
+## Tools and replay
+
+- [Setup guide](https://github.com/PRCrecluse/fatepal-mcp/blob/v1.2.0/README.en.md)
+- [GitHub](https://github.com/PRCrecluse/fatepal-mcp)
+- [v1.2.0](https://github.com/PRCrecluse/fatepal-mcp/releases/tag/v1.2.0)
+- [MCPB](https://github.com/PRCrecluse/fatepal-mcp/releases/download/v1.2.0/fatepal-mcp-1.2.0.mcpb)
+- [manifest.json](https://prcrecluse.github.io/fatepal-mcp/manifest.json)
+- [tools.json](https://prcrecluse.github.io/fatepal-mcp/tools.json)
+- [palaces.jsonl](https://prcrecluse.github.io/fatepal-mcp/palaces.jsonl)
+- [clock.jsonl](https://prcrecluse.github.io/fatepal-mcp/clock.jsonl)
+- [examples.jsonl](https://prcrecluse.github.io/fatepal-mcp/examples.jsonl)
+
+## Source tables
+
+- 1,728 branch probes · [CSV](https://prcrecluse.github.io/fatepal-mcp/data/hours.csv) · [JSONL](https://prcrecluse.github.io/fatepal-mcp/data/hours.jsonl) · [PARQUET](https://prcrecluse.github.io/fatepal-mcp/data/hours.parquet)
+- 336 paired observations · [CSV](https://prcrecluse.github.io/fatepal-mcp/data/chart-pairs.csv) · [JSONL](https://prcrecluse.github.io/fatepal-mcp/data/chart-pairs.jsonl) · [PARQUET](https://prcrecluse.github.io/fatepal-mcp/data/chart-pairs.parquet)
+
+- [Reproduce the study](https://prcrecluse.github.io/fatepal-mcp/data/README.md)
+- [JSON Schema](https://prcrecluse.github.io/fatepal-mcp/data/schema.json)
+- [SHA-256](https://prcrecluse.github.io/fatepal-mcp/data/SHA256SUMS)
+- [Cite](https://prcrecluse.github.io/fatepal-mcp/data/CITATION.cff)
+- [MIT](https://prcrecluse.github.io/fatepal-mcp/LICENSE)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Source](https://prcrecluse.github.io/fatepal-mcp/SOURCES.md)
+
+Synthetic data adapted from FatePal contributors, OpenFate Engineering and OpenFate. MIT code and CC BY 4.0 data.

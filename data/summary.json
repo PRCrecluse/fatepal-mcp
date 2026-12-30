@@ -1,0 +1,61 @@
+{
+  "version": "1.2.0",
+  "model": "fatepal/ziwei-fragment/1",
+  "inputs": {
+    "pairs.jsonl": "a53318b5febfc01f37f97406bf299eb55457762cf7c7b1a2d6975d7fececacb5",
+    "placements.jsonl": "8fa34d43d39213df113e35f1037ca194beeb8002447a2453c33b4836bb0f2f8a",
+    "reference.csv": "0ed156fbd9306931d89a782b3fb5a33b721116fc75e9ad60d73bf03fad32a27a"
+  },
+  "grid": {
+    "rows": 1728,
+    "allLegalPillars": 8640,
+    "original": 144,
+    "alternative": 144,
+    "none": 1440,
+    "withWenchang": 144
+  },
+  "cases": {
+    "pairs": 168,
+    "sides": 336,
+    "printedOK": 301,
+    "clockOK": 336,
+    "sameSecond": 325,
+    "oneSecondApart": 11,
+    "aligned": 336,
+    "crossedCompatible": 260,
+    "crossedRejected": 76,
+    "differentHourPairs": 38,
+    "differentMonthPairs": 1,
+    "differentPlacementPairs": 39,
+    "byTopic": {
+      "rollover": {
+        "sides": 48,
+        "rejected": 0
+      },
+      "solar": {
+        "sides": 48,
+        "rejected": 28
+      },
+      "fold": {
+        "sides": 48,
+        "rejected": 0
+      },
+      "hour": {
+        "sides": 48,
+        "rejected": 48
+      },
+      "minutes": {
+        "sides": 48,
+        "rejected": 0
+      },
+      "latitude": {
+        "sides": 48,
+        "rejected": 0
+      },
+      "longitude": {
+        "sides": 48,
+        "rejected": 0
+      }
+    }
+  }
+}

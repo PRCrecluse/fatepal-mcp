@@ -1,0 +1,15 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","clientInfo":{"name":"sample","version":"1"},"capabilities":{}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"check_ziwei_placements","arguments":{"clues":{"life":"丑","body":"卯"},"language":"zh-CN"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"check_ziwei_placements","arguments":{"clues":{"life":"丑","body":"卯"},"readable":["wealth"],"language":"en"}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"check_ziwei_placements","arguments":{"clues":{"life":"丑","body":"卯","wenchang":"酉"},"language":"zh-TW"}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"check_ziwei_placements","arguments":{"clues":{"life":"丑","body":"卯","wenchang":"午"},"language":"zh-CN"}}}
+{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"check_ziwei_placements","arguments":{"clues":{"body":"卯","bodyIn":"fortune","youbiIn":"children"},"language":"en"}}}
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"丑","body":"卯"},"hourPillar":"癸丑","basis":"shared","language":"zh-CN"}}}
+{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"丑","body":"卯"},"hourPillar":"壬子","basis":"shared","language":"en"}}}
+{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"丑","body":"卯"},"hourPillar":"壬子","basis":"separate","language":"zh-TW"}}}
+{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"丑","body":"卯"},"hourPillar":"癸丑","basis":"unknown","language":"en"}}}
+{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"申","body":"申"},"hourPillar":"壬子","basis":"shared","language":"zh-CN"}}}
+{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"酉","body":"酉"},"hourPillar":"壬子","basis":"shared","language":"zh-CN"}}}
+{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"compare_bazi_ziwei_hour","arguments":{"clues":{"life":"丑","body":"子"},"hourPillar":"壬子","basis":"shared","language":"en"}}}

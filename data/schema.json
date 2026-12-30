@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prcrecluse.github.io/fatepal-mcp/data/schema.json",
+  "title": "FatePal hour and placement comparisons",
+  "description": "One row of hours.jsonl or chart-pairs.jsonl. Replay the model for semantic checks.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/hours"
+    },
+    {
+      "$ref": "#/$defs/chart-pairs"
+    }
+  ],
+  "$defs": {
+    "branch": {
+      "type": "string",
+      "enum": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ]
+    },
+    "placement": {
+      "type": "string",
+      "pattern": "^ZW-(0[1-9]|1[0-2])-(0[0-9]|1[01])$"
+    },
+    "pillar": {
+      "type": "string",
+      "pattern": "^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$"
+    },
+    "clock": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+    },
+    "hours": {
+      "type": "object",
+      "title": "Probe one branch against Life and Body",
+      "required": [
+        "id",
+        "placement",
+        "month",
+        "hour",
+        "life",
+        "body",
+        "wenchang",
+        "probePillar",
+        "probeBranch",
+        "offset",
+        "result",
+        "selected",
+        "withWenchang"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ZW-(0[1-9]|1[0-2])-(0[0-9]|1[01])-(0[0-9]|1[01])$"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "hour": {
+          "$ref": "#/$defs/branch"
+        },
+        "life": {
+          "$ref": "#/$defs/branch"
+        },
+        "body": {
+          "$ref": "#/$defs/branch"
+        },
+        "wenchang": {
+          "$ref": "#/$defs/branch"
+        },
+        "probePillar": {
+          "$ref": "#/$defs/pillar"
+        },
+        "probeBranch": {
+          "$ref": "#/$defs/branch"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "result": {
+          "enum": [
+            "original",
+            "alternative",
+            "none"
+          ]
+        },
+        "selected": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/placement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "withWenchang": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/placement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "chart-pairs": {
+      "type": "object",
+      "title": "Probe the hour pillar on the same side and on the other side",
+      "required": [
+        "id",
+        "pair",
+        "side",
+        "topic",
+        "solar",
+        "dayBoundary",
+        "baziClock",
+        "ziweiClock",
+        "deltaSeconds",
+        "ziweiDate",
+        "pillars",
+        "hourPillar",
+        "printedOK",
+        "clockOK",
+        "placement",
+        "month",
+        "hour",
+        "life",
+        "body",
+        "wenchang",
+        "aligned",
+        "crossPillar",
+        "crossed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^FPX-(00[1-9]|0[1-9][0-9]|1[0-5][0-9]|16[0-8])-[AB]$"
+        },
+        "pair": {
+          "type": "string",
+          "pattern": "^FPX-(00[1-9]|0[1-9][0-9]|1[0-5][0-9]|16[0-8])$"
+        },
+        "side": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "topic": {
+          "enum": [
+            "rollover",
+            "solar",
+            "fold",
+            "hour",
+            "minutes",
+            "latitude",
+            "longitude"
+          ]
+        },
+        "solar": {
+          "type": "boolean"
+        },
+        "dayBoundary": {
+          "enum": [
+            "00:00",
+            "23:00"
+          ]
+        },
+        "baziClock": {
+          "$ref": "#/$defs/clock"
+        },
+        "ziweiClock": {
+          "$ref": "#/$defs/clock"
+        },
+        "deltaSeconds": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ziweiDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "pillars": {
+          "type": "string",
+          "pattern": "^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]( [甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]){3}$"
+        },
+        "hourPillar": {
+          "$ref": "#/$defs/pillar"
+        },
+        "printedOK": {
+          "type": "boolean"
+        },
+        "clockOK": {
+          "type": "boolean"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "hour": {
+          "$ref": "#/$defs/branch"
+        },
+        "life": {
+          "$ref": "#/$defs/branch"
+        },
+        "body": {
+          "$ref": "#/$defs/branch"
+        },
+        "wenchang": {
+          "$ref": "#/$defs/branch"
+        },
+        "aligned": {
+          "$ref": "#/$defs/placement"
+        },
+        "crossPillar": {
+          "$ref": "#/$defs/pillar"
+        },
+        "crossed": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/placement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

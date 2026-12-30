@@ -1,0 +1,66 @@
+{
+  "manifest_version": "0.3",
+  "name": "fatepal-mcp",
+  "display_name": "FatePal Input Checks",
+  "version": "1.2.0",
+  "description": "Check a BaZi hour pillar against a partial Zi Wei Dou Shu chart and inspect clock, pillar and BodyGraph inputs offline.",
+  "long_description": "Five read-only tools list possible UTC instants, test the printed Four Pillars and clock convention, trace channels from activated gates, find compatible Zi Wei placements and compare their hour branches. Unknown or separate clock rules keep both charts independent. No API key, external service, date inference or forecasting.",
+  "author": {
+    "name": "FatePal contributors",
+    "url": "https://fatepal.ai/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PRCrecluse/fatepal-mcp.git"
+  },
+  "homepage": "https://prcrecluse.github.io/fatepal-mcp/",
+  "documentation": "https://github.com/PRCrecluse/fatepal-mcp/blob/v1.2.0/README.en.md",
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/server.mjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "resolve_civil_time",
+      "description": "Check a civil time for zero, one or multiple UTC candidates."
+    },
+    {
+      "name": "check_pillars",
+      "description": "Test Four Pillars as printed or against an explicit chart clock and day boundary."
+    },
+    {
+      "name": "trace_channels",
+      "description": "Trace complete BodyGraph channels, groups and motor paths from two gate sets."
+    },
+    {
+      "name": "check_ziwei_placements",
+      "description": "Find matching placement months and hours. Check a further visible mark or inspect conflicts."
+    },
+    {
+      "name": "compare_bazi_ziwei_hour",
+      "description": "Compare a written BaZi hour pillar only under the specified clock convention."
+    }
+  ],
+  "keywords": [
+    "BaZi",
+    "Four Pillars",
+    "Zi Wei Dou Shu",
+    "Chinese astrology",
+    "BodyGraph",
+    "local time",
+    "八字",
+    "紫微斗数"
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "license": "MIT"
+}
