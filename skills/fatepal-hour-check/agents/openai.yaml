@@ -1,0 +1,4 @@
+interface:
+  display_name: "FatePal Hour Check"
+  short_description: "Compare a BaZi hour pillar with Zi Wei chart clues"
+  default_prompt: "Use $fatepal-hour-check to test whether 癸丑 fits Life at 丑 and Body at 卯 when the clock rules are unknown."

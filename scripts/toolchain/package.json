@@ -1,0 +1,9 @@
+{
+  "name": "fatepal-mcp-site-only",
+  "private": true,
+  "version": "1.2.0",
+  "engines": {"node":">=20"},
+  "description": "Optional static site builder for the MCP playground.",
+  "license": "MIT",
+  "devDependencies": {"esbuild":"0.28.1"}
+}

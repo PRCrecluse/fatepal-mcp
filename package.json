@@ -1,1 +1,30 @@
-{"name":"fatepal-mcp","version":"1.1.0","license":"MIT","type":"module","description":"Offline stdio MCP for civil time, pillar checks and BodyGraph paths","engines":{"node":">=20"},"bin":{"fatepal-mcp":"server.mjs"},"repository":"github:PRCrecluse/fatepal-mcp","scripts":{"test":"node --test"}}
+{
+  "name": "fatepal-mcp",
+  "version": "1.2.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Local BaZi and Zi Wei Dou Shu MCP server for clock, pillar and palace checks plus BodyGraph paths",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "fatepal-mcp": "server.mjs"
+  },
+  "repository": "github:PRCrecluse/fatepal-mcp",
+  "scripts": {
+    "test": "node --test",
+    "verify:data": "node scripts/checksums.mjs",
+    "build:site": "node scripts/site.mjs"
+  },
+  "homepage": "https://prcrecluse.github.io/fatepal-mcp/",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bazi",
+    "four-pillars",
+    "ziwei",
+    "zi-wei-dou-shu",
+    "time-zone",
+    "bodygraph"
+  ]
+}

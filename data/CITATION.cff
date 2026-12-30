@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite the specific row and indicate changes. Retain credit to FatePal contributors, OpenFate Engineering and OpenFate. See README.md for the source versions."
+title: "FatePal BaZi and Zi Wei Dou Shu Hour Comparisons"
+type: dataset
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai"
+version: "1.2.0"
+date-released: "2026-12-30"
+url: "https://github.com/PRCrecluse/fatepal-mcp/tree/v1.2.0/data"
+license: CC-BY-4.0
+keywords:
+  - BaZi
+  - Four Pillars
+  - Zi Wei Dou Shu
+  - hour branch
+  - synthetic data
+  - input validation

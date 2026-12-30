@@ -9,3 +9,4 @@ dist/
 build/
 /observations.csv
 /cities.json
+/public/

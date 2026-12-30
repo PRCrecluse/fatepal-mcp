@@ -1,0 +1,7 @@
+# FatePal Input Checks 1.2.0
+
+**Node.js 20+** runs `server/server.mjs` on standard input and output. The five handlers do not make network requests, open a listening port or write records to disk. A client may log or transmit the values you enter. Test with the public examples before entering any personal data. The archive is unsigned. Check its SHA-256 against the [versioned release](https://github.com/PRCrecluse/fatepal-mcp/releases/tag/v1.2.0).
+
+FatePal contributors, 2026. MIT. See the included LICENSE. This distribution includes the [Zi Wei placement solver](https://github.com/PRCrecluse/fatepal-ziwei-palaces/tree/v1.1.0), [BodyGraph channel analysis](https://github.com/PRCrecluse/fatepal-bodygraph/tree/c86390b4b3bb5c1255f4963569bb704ef901caca), [civil time resolver](https://github.com/PRCrecluse/fatepal-civil-time/tree/7ff507ba32012f0e1435f2e2278cf1589c5df5ad) with a runtime metadata change and a JavaScript port of [BaZi Input Check](https://github.com/PRCrecluse/fatepal-bazi-check/tree/ec09705b30b07631afa85cd3b09374bd58a71ba8). Source versions and references are in [SOURCES.md](https://github.com/PRCrecluse/fatepal-mcp/blob/v1.2.0/SOURCES.md). No datasets or third-party runtimes are bundled.
+
+The placements use one natal convention. A matching hour branch cannot verify an hour stem, birth date, exact minute or personal outcome. Leave the clock basis unknown unless it has been established independently.

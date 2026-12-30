@@ -19,12 +19,12 @@ test('Original fields are preserved. Only check_pillars accepts an optional cloc
   const answers = send(frames)
   assert.deepEqual(answers.map(x=>x.id),[1,2,3,4,5,6,7,8,9,10])
   const [hello,{result:{tools}}] = answers
-  assert.deepEqual(hello.result.serverInfo,{name:'fatepal-mcp',version:'1.1.0'})
-  assert.equal(tools.length,3)
+  assert.deepEqual(hello.result.serverInfo,{name:'fatepal-mcp',version:'1.2.0'})
+  assert.equal(tools.length,5)
   const schema = tools[1].inputSchema
   assert.deepEqual(schema.required,['pillars'])
   assert.deepEqual(schema.properties.clock.required,['baziClock','dayBoundary','hourBasis'])
-  for (const k of [0,2]) assert(!Object.hasOwn(tools[k].inputSchema.properties,'clock'))
+  for (const k of [0,2,3,4]) assert(!Object.hasOwn(tools[k].inputSchema.properties,'clock'))
   const results = answers.slice(2).map(({result})=>{
     assert(!result.isError)
     assert.deepEqual(result.structuredContent,JSON.parse(result.content[0].text))

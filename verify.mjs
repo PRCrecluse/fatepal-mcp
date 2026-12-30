@@ -64,7 +64,7 @@ try {
   assert.equal(info.protocolVersion,'2025-11-25')
   child.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
   const {tools} = await request('tools/list',{})
-  assert.deepEqual(tools.map(t=>t.name),['resolve_civil_time','check_pillars','trace_channels'])
+  assert.deepEqual(tools.map(t=>t.name),['resolve_civil_time','check_pillars','trace_channels','check_ziwei_placements','compare_bazi_ziwei_hour'])
   const instants = new Set(), strings = new Set()
   for (const line of rows) {
     const fields = line.split(',')

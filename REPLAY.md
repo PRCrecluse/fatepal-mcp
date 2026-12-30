@@ -23,7 +23,7 @@
 
 ## 下载与核对
 
-下载一次后即可断网复跑。请在本项目解压目录执行。若文件变动，程序在启动服务前停止。服务器每次调用原 Python 校验脚本，完整核对需要一些时间。
+下载一次后即可断网复跑。请在本项目解压目录执行。若文件变动，程序在启动服务前停止。v1.1.0 的四柱校验会调用 Python。v1.2.0 在 Node.js 内完成同一项校验，附带的 `python3 -IB scripts/compare-columns.py` 可对照两份实现。
 
 ```sh
 curl --fail --location --output observations.csv https://raw.githubusercontent.com/PRCrecluse/fatepal/local-guide-v1.0.0/experiments/late-zi/observations.csv
@@ -37,7 +37,7 @@ node verify.mjs observations.csv cities.json
 
 **Why can a chart pass while the printed stem check fails?** In FPW-017, row 1, the record says midnight on 1 March. The supplied apparent solar clock reads 23:59:59 on 29 February. With a midnight day boundary, 癸亥 is still the displayed day. The chart starts the Zi hour from the next day’s stem at 23:00. It thus shows 甲子, while a check based on the written 癸 gives 壬子. Keep both readings until you know which rule was used.
 
-Run the three commands above from the extracted v1.1.0 directory. Only the two downloads need a network connection. The [replay client](verify.mjs) checks both files before starting the server. It waits for the initialization reply, lists the tools, then makes 1,912 calls. Each reply must provide matching structured and text JSON. This can take several minutes because pillar calls run the original Python checker.
+Run the three commands above from the extracted v1.2.0 directory. Only the two downloads need a network connection. The [replay client](verify.mjs) checks both files before starting the server. It waits for the initialization reply, lists the tools, then makes 1,912 calls. Each reply must provide matching structured and text JSON. In v1.1.0 each pillar call ran the Python checker. Version 1.2.0 checks pillars in Node.js. Compare the retained implementations with `python3 -IB scripts/compare-columns.py`.
 
 | Evidence | Expected observation |
 | --- | --- |
